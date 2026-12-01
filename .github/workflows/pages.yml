@@ -28,7 +28,8 @@ jobs:
           docker image inspect ghcr.io/natvang/fab-inspector:latest --format '{{index .RepoDigests 0}}'
       - name: Test rules against matching fixtures
         run: python3 scripts/test-rule-fixtures.py
-      - run: npm run build
+      - name: Build site and discovery index from rulesets
+        run: npm run build
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

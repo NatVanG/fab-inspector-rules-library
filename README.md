@@ -158,6 +158,83 @@ fixtures, and temporary output. The mutable `latest` tag follows new Fab
 Inspector releases, so test results can change without repository changes.
 GitHub Actions logs the pulled image digest for traceability.
 
+## Discovery index for agents
+
+The Pages build publishes a compact, versioned JSON index at
+<https://natvang.github.io/fab-inspector-rules-library/api/v1/index.json>.
+It is a static file, not a server-side search endpoint: download it and filter
+locally. It excludes rule expressions and does not change the existing website
+or its full `catalog.json`. The index is regenerated from all rulesets by the
+Pages workflow; it becomes public after a successful deployment from `main`.
+
+The index has this shape (the SHA is supplied by the build):
+
+```json
+{
+  "schemaVersion": 1,
+  "source": {
+    "repository": "NatVanG/fab-inspector-rules-library",
+    "commitSha": "<40-character commit SHA>"
+  },
+  "rules": [{
+    "id": "SEMANTICMODEL_DIRECTLAKE_DIRECTQUERY_FALLBACK_DISABLED",
+    "name": "Direct Lake Semantic Model Must Disable DirectQuery Fallback",
+    "description": "For models containing directLake mode tables, returns a marker if directLakeBehavior is not DirectLakeOnly. WARNING: This rule was AI-generated and tested only against sample fixtures. Review before production use.",
+    "itemTypes": ["SemanticModel"],
+    "tags": ["semantic-model", "direct-lake", "performance"],
+    "disabled": false,
+    "rulesetPath": "fabric-best-practice/direct-lake-disable-directquery-fallback.json",
+    "ruleIndex": 0
+  }]
+}
+```
+
+`rulesetPath` is relative to `rulesets/`, and `ruleIndex` is the zero-based
+position within that source file. Together they identify a rule even when IDs
+are absent or duplicated. `itemTypes` is always an array; missing or invalid
+values result in an empty array, not a wildcard. Non-string array entries are
+omitted. `tags` is an array of the source's string tags, or an empty array.
+`disabled` is true only when the source explicitly sets it to `true`. A missing
+or non-string ID is `null`; a missing name falls back to the ID or rule position,
+and a missing or non-string description becomes an empty string. Full source
+properties remain available in the original rulesets.
+
+To resolve a matching entry at the indexed revision, construct
+`https://raw.githubusercontent.com/{repository}/{commitSha}/rulesets/{rulesetPath}`,
+percent-encoding each path segment of `rulesetPath`. Use the index's SHA, not
+`main`, so `ruleIndex` and the downloaded source refer to the same revision.
+Local builds can include uncommitted rules that do not exist at their recorded
+commit; use a deployed index for remotely retrievable sources. A Pages
+deployment can lag behind repository changes.
+
+### Suggested skill instructions
+
+Add the following to the rule-discovery skill as a **source-selection step
+before** its existing Fab Inspector MCP workflow:
+
+1. If an approved rules file or catalog is already specified, use it; do not
+   substitute library results. Otherwise, fetch the discovery index URL above,
+   check `schemaVersion` is `1`, and record its repository and commit SHA.
+   Treat fetch, parse, or unsupported-version errors as discovery failures.
+2. Filter locally for the intended item types and, if requested, tags, rule
+   names, descriptions or IDs. Match tags by exact value, case-insensitively,
+   using any-match semantics when mirroring MCP's comma-separated tag filter. Do not treat
+   missing item types as universal matches. Rules tagged with item type `none`
+   include API or workspace-level checks and require separate scope review;
+   they are not automatically discovered by an item-type match.
+3. Treat results as candidates, not approved policy. Report disabled rules and
+   possible gaps, including rules with missing item types. An empty result does
+   not establish that no applicable rule exists or that an item is compliant.
+4. Fetch candidate rulesets using the indexed commit and path. Locate each
+   candidate by `ruleIndex`, verify its ID when present, and review the complete
+   rule, warnings, required parts, permissions and assumptions. A ruleset can
+   contain other rules, including disabled ones; filtering the index does not
+   change its contents. Do not silently include or exclude rules or change tags.
+5. Obtain approval for the intended source and scope. Provide the approved
+   rules file or catalog to Fab Inspector MCP `discover_rules`, using the same
+   selected tags as the subsequent inspection. Inspect actual artifacts and
+   report the source, revision, scope, tags, failures and untested checks.
+
 ## GitHub Pages
 
 In the repository's **Settings > Pages**, set **Source** to **GitHub Actions**.
@@ -168,9 +245,9 @@ After deployment the site is available at
 <https://natvang.github.io/fab-inspector-rules-library/>.
 
 All application and download paths are relative, supporting both project Pages
-URLs and custom domains. The build copies only the web client, generated catalog
-and ruleset JSON into `dist/`. No server, API key or runtime GitHub API calls are
-needed. Fonts and styling have no third-party runtime dependencies.
+URLs and custom domains. The build copies the web client, generated catalog and
+discovery index, and ruleset JSON into `dist/`. No server, API key or runtime
+GitHub API calls are needed. Fonts and styling have no third-party runtime dependencies.
 The build adds content-based version URLs to scripts and styles so deployments
 do not pair new filter markup with stale cached JavaScript.
 
