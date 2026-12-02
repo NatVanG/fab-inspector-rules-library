@@ -40,6 +40,25 @@ export async function collectRulesets(directory, prefix = "") {
   return rulesets;
 }
 
+export function createDiscoveryIndex(rulesets, source) {
+  return {
+    schemaVersion: 1,
+    source: { repository: source.repository, commitSha: source.commitSha },
+    rules: rulesets.flatMap(set => set.rules.map((rule, ruleIndex) => ({
+      id: typeof rule.id === "string" ? rule.id : null,
+      name: typeof rule.name === "string" && rule.name ? rule.name
+        : typeof rule.id === "string" && rule.id ? rule.id : `Rule ${ruleIndex + 1}`,
+      description: typeof rule.description === "string" ? rule.description : "",
+      itemTypes: (Array.isArray(rule.itemType) ? rule.itemType : [rule.itemType])
+        .filter(value => typeof value === "string" && value),
+      tags: Array.isArray(rule.tags) ? rule.tags.filter(tag => typeof tag === "string") : [],
+      disabled: rule.disabled === true,
+      rulesetPath: set.path,
+      ruleIndex,
+    }))),
+  };
+}
+
 export async function build(root, {
   repository = process.env.GITHUB_REPOSITORY || "NatVanG/fab-inspector-rules-library",
   headRef = "main",
@@ -76,6 +95,9 @@ export async function build(root, {
   }
   const catalog = { source: { repository, headRef, commitSha }, rulesets };
   await writeFile(path.join(output, "catalog.json"), `${JSON.stringify(catalog, null, 2)}\n`);
+  const index = createDiscoveryIndex(rulesets, catalog.source);
+  await mkdir(path.join(output, "api", "v1"), { recursive: true });
+  await writeFile(path.join(output, "api", "v1", "index.json"), `${JSON.stringify(index)}\n`);
   return rulesets;
 }
 

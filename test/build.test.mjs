@@ -123,6 +123,21 @@ test("build discovers nested rulesets and preserves original downloads and unkno
   const catalog = JSON.parse(await readFile(path.join(root, "dist", "catalog.json"), "utf8"));
   assert.deepEqual(catalog.rulesets, sets);
   assert.deepEqual(catalog.source, sourceMetadata);
+  const index = JSON.parse(await readFile(path.join(root, "dist", "api", "v1", "index.json"), "utf8"));
+  assert.deepEqual(index, {
+    schemaVersion: 1,
+    source: { repository: sourceMetadata.repository, commitSha: sourceMetadata.commitSha },
+    rules: [
+      {
+        id: "CHECK", name: "A check", description: "", itemTypes: ["Lakehouse"], tags: [],
+        disabled: true, rulesetPath: relative, ruleIndex: 0,
+      },
+      {
+        id: null, name: "<script>unsafe</script>", description: "", itemTypes: ["Report", "SemanticModel"], tags: [],
+        disabled: false, rulesetPath: relative, ruleIndex: 1,
+      },
+    ],
+  });
   assert.equal(await readFile(path.join(root, "dist", "catalog.js"), "utf8"),
     await readFile(path.join(root, "web", "catalog.js"), "utf8"));
   assert.match(await readFile(path.join(root, "dist", "index.html"), "utf8"), /src="\.\/app\.js\?v=[a-f0-9]{16}"/);
@@ -135,6 +150,28 @@ test("build discovers nested rulesets and preserves original downloads and unkno
   await rm(path.join(root, "rulesets", relative));
   await build(root, sourceMetadata);
   await assert.rejects(readFile(path.join(root, "dist", "rulesets", relative)), { code: "ENOENT" });
+  const rebuilt = JSON.parse(await readFile(path.join(root, "dist", "api", "v1", "index.json"), "utf8"));
+  assert.deepEqual(rebuilt.rules, []);
+});
+
+test("discovery index preserves searchable metadata and handles optional fields", async t => {
+  const root = await fixture(t);
+  await cp(new URL("../web", import.meta.url), path.join(root, "web"), { recursive: true });
+  await writeFile(path.join(root, "rulesets", "rules.json"), JSON.stringify({
+    rules: [
+      { id: "ONE", description: "Find this", itemType: ["Report", "", null, "Notebook"],
+        tags: ["Tag", 42, "other"], disabled: false, test: ["secret", true] },
+      { tags: "not-an-array", itemType: null },
+    ],
+  }));
+  await build(root, sourceMetadata);
+  const index = JSON.parse(await readFile(path.join(root, "dist", "api", "v1", "index.json"), "utf8"));
+  assert.deepEqual(index.rules, [
+    { id: "ONE", name: "ONE", description: "Find this", itemTypes: ["Report", "Notebook"],
+      tags: ["Tag", "other"], disabled: false, rulesetPath: "rules.json", ruleIndex: 0 },
+    { id: null, name: "Rule 2", description: "", itemTypes: [], tags: [],
+      disabled: false, rulesetPath: "rules.json", ruleIndex: 1 },
+  ]);
 });
 
 test("ruleset URLs use branch head or the full commit SHA and encode nested paths", () => {
