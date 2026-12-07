@@ -108,11 +108,15 @@ sample files independently of the best-practice collection.
 
 `rulesets/fabric-best-practice/` contains 57 individually downloadable rules
 from the [Fab Inspector test harness](https://github.com/NatVanG/fab-inspector-test-harness/tree/f651610a319d09d8710ef0549ab52bb1b32a7dc8/fabric-best-practice-rules),
-at revision `f651610a319d09d8710ef0549ab52bb1b32a7dc8`. The corresponding
-fixtures and expected rule IDs are in `test/rule-fixtures/fabric-best-practice/`;
-the upstream MIT license is in `test/UPSTREAM-LICENSE`. Schema links
-point to that revision, and outdated "untested" warnings have been clarified.
-Existing sample rulesets remain separate.
+at revision `f651610a319d09d8710ef0549ab52bb1b32a7dc8`. It also includes the
+multi-rule `PBI-report-base-rules.json`, adapted from Fab Inspector's
+[`Rules/Base-rules.json`](https://github.com/NatVanG/fab-inspector/blob/main/Rules/Base-rules.json).
+The corresponding fixtures and expected rule IDs for the 57 individual rules
+are in `test/rule-fixtures/fabric-best-practice/`; the upstream MIT license is
+in `test/UPSTREAM-LICENSE`. Schema links point to the recorded revision, and
+outdated "untested" warnings have been clarified. The multi-rule base rules
+file has no matching pass/fail fixture suite and is explicitly skipped by the
+fixture runner. Existing sample rulesets remain separate.
 
 Each imported rule passed its upstream pass and fail fixture with the
 published Fab Inspector container image. For API rules, the tests replace

@@ -26,6 +26,11 @@ for rule_path in sorted(Path("rulesets").rglob("*.json")):
         print(f"Skipping illustrative sample without fixtures: {relative}", flush=True)
         continue
     expected = json.loads((fixture / "expected.json").read_text())
+    if "skip" in expected:
+        if not isinstance(expected["skip"], str) or not expected["skip"].strip():
+            raise RuntimeError(f"{relative}: fixture skip reason must be a non-empty string")
+        print(f"Skipping fixture suite for {relative}: {expected['skip']}", flush=True)
+        continue
     source = json.loads(rule_path.read_text())
     rule_ids = [rule["id"] for rule in source["rules"]]
     if rule_ids != [expected["ruleId"]]:
