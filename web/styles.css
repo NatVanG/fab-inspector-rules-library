@@ -14,8 +14,9 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .brand-icon { display: block; width: 48px; height: 48px; object-fit: contain; }
 .brand-divider { margin: 0 12px; color: #b5a2af; }
 .brand strong { font-weight: 500; color: var(--muted); }
+.preview-badge { display: inline-block; margin-left: 6px; padding: 3px 6px; border: 1px solid var(--border); border-radius: 4px; background: var(--soft); color: var(--accent); font-size: 10px; font-weight: 700; line-height: 1; }
 .header-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
-.theme-toggle { padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: transparent; font-size: 13px; font-weight: 600; }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: transparent; }
 .github-link { font-size: 13px; font-weight: 600; }
 .github-link span { margin-left: 9px; }
 main { max-width: 1440px; margin: auto; padding: 40px 4.2% 72px; }

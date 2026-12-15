@@ -21,9 +21,12 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="./"><img class="brand-icon" src="./assets/fab-inspector.png" alt="" width="48" height="48"><span>Fab Inspector <span class="brand-divider">/</span> <strong>Rules Library</strong></span></a>
+      <a class="brand" href="./"><img class="brand-icon" src="./assets/fab-inspector.png" alt="" width="48" height="48"><span>Fab Inspector <span class="brand-divider">/</span> <strong>Rules Library</strong> <span class="preview-badge">Preview</span></span></a>
       <div class="header-actions">
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+          <span id="theme-moon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg></span>
+          <span id="theme-sun" aria-hidden="true" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg></span>
+        </button>
         <a class="github-link" href="https://github.com/NatVanG/fab-inspector-rules-library">View on GitHub <span aria-hidden="true">&#8599;</span></a>
       </div>
     </header>
@@ -100,7 +103,7 @@
         </div>
       </section>
     </main>
-    <footer><span>Fab Inspector <span aria-hidden="true">/</span> Rules Library</span><span>Community project. Not affiliated with or supported by Microsoft.</span><a href="https://github.com/NatVanG/fab-inspector-rules-library/blob/main/LICENSE">MIT license</a><a href="./assets/NOTICE.txt">Logo attribution</a></footer>
+    <footer><span>Fab Inspector <span aria-hidden="true">/</span> Rules Library</span><span>Community project. Not supported by Microsoft.</span><a href="https://github.com/NatVanG/fab-inspector-rules-library/blob/main/LICENSE">MIT license</a><a href="./assets/NOTICE.txt">Logo attribution</a></footer>
     <dialog id="detail" aria-labelledby="detail-title">
       <div class="dialog-heading"><div><div id="detail-kind" class="eyebrow"></div><h2 id="detail-title"></h2></div><button id="close-detail" class="close-button" type="button" aria-label="Close preview">&#215;</button></div>
       <p id="detail-description"></p><div id="detail-meta" class="tags"></div>

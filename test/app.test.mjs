@@ -31,7 +31,7 @@ class Node {
   dispatch(name) { this.listeners[name]?.(); }
 }
 
-async function app() {
+async function app({ dark = false } = {}) {
   const nodes = new Map();
   const document = {
     documentElement: new Node(),
@@ -42,6 +42,7 @@ async function app() {
       return nodes.get(selector);
     },
   };
+  document.documentElement.classList.toggle("dark-mode", dark);
   for (const selector of ["#search", "#tags"]) document.querySelector(selector).type = "search";
   document.querySelector("#sort").value = "name";
   document.querySelector("#url-mode").options = [new Node("option")];
@@ -66,6 +67,22 @@ async function app() {
   await new Promise(resolve => setImmediate(resolve));
   return document.querySelector;
 }
+
+test("theme toggle shows the icon for the theme it will activate", async () => {
+  for (const initialDark of [false, true]) {
+    const $ = await app({ dark: initialDark });
+    const assertTheme = dark => {
+      assert.equal($("#theme-toggle").attributes["aria-pressed"], String(dark));
+      assert.equal($("#theme-moon").hidden, dark);
+      assert.equal($("#theme-sun").hidden, !dark);
+    };
+    assertTheme(initialDark);
+    $("#theme-toggle").dispatch("click");
+    assertTheme(!initialDark);
+    $("#theme-toggle").dispatch("click");
+    assertTheme(initialDark);
+  }
+});
 
 test("pagination and layouts preserve selections and reset when filters change", async () => {
   const $ = await app();
