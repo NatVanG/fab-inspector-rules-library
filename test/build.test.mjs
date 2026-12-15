@@ -13,6 +13,13 @@ const sourceMetadata = {
   commitSha: "1234567890abcdef1234567890abcdef12345678",
 };
 
+test("header marks the application as preview and footer uses the community disclaimer", async () => {
+  const html = await readFile(new URL("../web/index.html", import.meta.url), "utf8");
+  assert.match(html, /<span class="preview-badge">Preview<\/span>/);
+  assert.match(html, /<span>Community project\. Not supported by Microsoft\.<\/span>/);
+  assert.doesNotMatch(html, /Not affiliated with or supported by Microsoft/);
+});
+
 async function fixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), "fab-library-"));
   t.after(() => rm(root, { recursive: true, force: true }));

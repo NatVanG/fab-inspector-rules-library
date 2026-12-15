@@ -10,7 +10,10 @@ let previewVersion = 0;
 
 const themeToggle = $("#theme-toggle");
 function updateThemeToggle() {
-  themeToggle.setAttribute("aria-pressed", String(document.documentElement.classList.contains("dark-mode")));
+  const dark = document.documentElement.classList.contains("dark-mode");
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  $("#theme-moon").hidden = dark;
+  $("#theme-sun").hidden = !dark;
 }
 updateThemeToggle();
 themeToggle.addEventListener("click", () => {

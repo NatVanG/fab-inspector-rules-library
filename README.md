@@ -48,7 +48,7 @@ introductory section, and library headings. The library and footer remain availa
 a new browser window or tab instead of navigating the embedded page; downloads
 are unaffected.
 
-Use the **Dark mode** button in the header to switch themes, or add
+Use the moon/sun button in the header to switch themes, or add
 `?theme=dark` to start in dark mode. Combine the parameters as
 `?embed=true&theme=dark` for a dark embedded library. Light mode is the default;
 the button changes the current page only and does not change the URL.
