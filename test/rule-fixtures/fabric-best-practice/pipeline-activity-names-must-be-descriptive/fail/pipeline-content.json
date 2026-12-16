@@ -12,6 +12,25 @@
         "name": "Notebook1",
         "type": "TridentNotebook",
         "typeProperties": {}
+      },
+      {
+        "name": "SwitchRoute",
+        "type": "Switch",
+        "typeProperties": {
+          "on": { "value": "@pipeline().parameters.route", "type": "Expression" },
+          "cases": [
+            {
+              "value": "copy",
+              "activities": [
+                {
+                  "name": "Copy data2",
+                  "type": "Copy",
+                  "typeProperties": {}
+                }
+              ]
+            }
+          ]
+        }
       }
     ]
   }

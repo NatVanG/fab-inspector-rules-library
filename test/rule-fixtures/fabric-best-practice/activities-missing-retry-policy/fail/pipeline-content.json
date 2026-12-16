@@ -11,6 +11,41 @@
         "name": "RunNotebook",
         "type": "TridentNotebook",
         "typeProperties": {}
+      },
+      {
+        "name": "OuterLoop",
+        "type": "ForEach",
+        "typeProperties": {
+          "items": { "value": "@pipeline().parameters.items", "type": "Expression" },
+          "activities": [
+            {
+              "name": "NestedCopyMissingRetry",
+              "type": "Copy",
+              "typeProperties": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "ConditionalBranch",
+        "type": "IfCondition",
+        "typeProperties": {
+          "expression": { "value": "@equals(1, 1)", "type": "Expression" },
+          "ifTrueActivities": [
+            {
+              "name": "TrueBranchNotebookMissingRetry",
+              "type": "TridentNotebook",
+              "typeProperties": {}
+            }
+          ],
+          "ifFalseActivities": [
+            {
+              "name": "FalseBranchSparkMissingRetry",
+              "type": "SparkJobDefinition",
+              "typeProperties": {}
+            }
+          ]
+        }
       }
     ]
   }

@@ -20,6 +20,26 @@
         "policy": {
           "retry": 2
         }
+      },
+      {
+        "name": "ConditionalBranch",
+        "type": "IfCondition",
+        "typeProperties": {
+          "expression": { "value": "@equals(1, 1)", "type": "Expression" },
+          "ifTrueActivities": [
+            {
+              "name": "NestedInvokePipeline",
+              "type": "InvokePipeline",
+              "typeProperties": {
+                "pipeline": {
+                  "referenceName": "00000000-0000-0000-0000-000000000011",
+                  "type": "PipelineReference"
+                },
+                "waitOnCompletion": true
+              }
+            }
+          ]
+        }
       }
     ]
   }

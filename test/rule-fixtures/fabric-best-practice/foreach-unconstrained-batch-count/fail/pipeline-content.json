@@ -12,7 +12,21 @@
             "value": "@pipeline().parameters.tableList",
             "type": "Expression"
           },
-          "activities": []
+          "activities": [
+            {
+              "name": "NestedForEachTable",
+              "type": "ForEach",
+              "typeProperties": {
+                "isSequential": false,
+                "batchCount": 80,
+                "items": {
+                  "value": "@pipeline().parameters.nestedTableList",
+                  "type": "Expression"
+                },
+                "activities": []
+              }
+            }
+          ]
         }
       }
     ]

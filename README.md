@@ -131,6 +131,42 @@ allowlists, scope, required API permissions, and other assumptions before use.
 Upstream rules 37–39, 43–50, and 53–55 are not included because they had no
 complete pass/fail fixture sets at the recorded revision.
 
+## WAF security profiles
+
+`rulesets/WAF-security/` contains three profiles with 11 workspace-level API
+checks (`itemType: "none"`):
+
+- [Foundational Workspace Checks](rulesets/WAF-security/foundational.json):
+  workspace identity, role-assignment evidence, no entire-tenant write roles,
+  and an explicit administrator.
+- [Customer-Managed Key Requirements](rulesets/WAF-security/cmk-required.json):
+  encryption evidence, active CMK status, a versionless key identifier, and
+  active reported item groups. Select only where CMK is required and supported.
+- [Restricted Workspace Networking](rulesets/WAF-security/restricted-network.json):
+  explicit inbound and outbound public-access actions and default-deny in both
+  directions. Select only where network isolation is required and supported.
+
+All rules retain the `security` and `waf` tags. Additional searchable tags include
+`workspace`, `identity`, `access-control`, `encryption`, `customer-managed-keys`,
+`key-vault`, `networking`, and `network-isolation`; evidence checks also use
+`evidence`. Names and descriptions identify each profile's scope and limits.
+These are policy candidates, not proof of WAF compliance or organizational approval.
+They query the workspace selected by `context-fabricworkspace` and require
+authorized Fabric API access; they do not remediate settings.
+
+The profiles do not assess effective group membership, item-level sharing,
+key lifecycle, or connectivity-exception effectiveness. Separate best-practice
+rules cover group-based privileged roles, administrator counts, approved service
+principals, and some firewall/resource-instance restrictions. Review those rules'
+assumptions and obtain policy approval rather than treating every omitted check
+as a new requirement.
+
+These profiles have no matching pass/fail fixture suites yet, so the required
+CI fixture gate blocks publication. The fixture runner currently expects one
+rule per suite; validating these multi-rule profiles also requires an explicitly
+reviewed testing strategy. Metadata and site-build validation do not establish
+runtime behavior, API permissions, or platform support.
+
 ## Local development
 
 Requires Node.js 22+; no npm dependencies or installation step.

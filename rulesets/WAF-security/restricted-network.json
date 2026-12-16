@@ -1,0 +1,71 @@
+{
+  "$schema": "https://github.com/NatVanG/fab-inspector/blob/main/schema/fab-inspector-rules.schema.json",
+  "name": "WAF Security: Restricted Workspace Networking",
+  "description": "Workspace API checks for explicit inbound and outbound public-access policy actions and default-deny in both directions. Select only where workspace network isolation is required and supported. Does not validate connectivity exceptions, private-only connectivity, or runtime exfiltration protection.",
+  "rules": [
+    {
+      "id": "WAF_NETWORK_EVIDENCE",
+      "name": "Both network policy directions have explicit recognized actions",
+      "description": "Require inbound and outbound publicAccessRules.defaultAction to be Allow or Deny. Missing directions, unknown actions, and API error bodies are evidence gaps. This profile applies only where workspace network isolation is required and supported.",
+      "itemType": "none",
+      "tags": ["security", "waf", "waf-network", "workspace", "networking", "network-isolation", "evidence"],
+      "test": [
+        {
+          "let": [
+            { "response": { "apiget": "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/networking/communicationPolicy" } },
+            {
+              "and": [
+                { "in": [{ "var": "response.inbound.publicAccessRules.defaultAction" }, ["Allow", "Deny"]] },
+                { "in": [{ "var": "response.outbound.publicAccessRules.defaultAction" }, ["Allow", "Deny"]] },
+                { "!": [{ "var": "response.errorCode" }] }
+              ]
+            }
+          ]
+        },
+        true
+      ]
+    },
+    {
+      "id": "WAF_INBOUND_DEFAULT_DENY",
+      "name": "Restricted workspace denies public inbound access by default",
+      "description": "Require inbound publicAccessRules.defaultAction Deny. Missing evidence also fails. Review private-link and firewall exceptions separately; Deny alone does not prove private-only connectivity or that unauthorized clients are blocked.",
+      "itemType": "none",
+      "tags": ["security", "waf", "waf-network", "workspace", "networking", "network-isolation"],
+      "test": [
+        {
+          "let": [
+            { "response": { "apiget": "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/networking/communicationPolicy" } },
+            {
+              "and": [
+                { "===": [{ "var": "response.inbound.publicAccessRules.defaultAction" }, "Deny"] },
+                { "!": [{ "var": "response.errorCode" }] }
+              ]
+            }
+          ]
+        },
+        true
+      ]
+    },
+    {
+      "id": "WAF_OUTBOUND_DEFAULT_DENY",
+      "name": "Restricted workspace denies public outbound access by default",
+      "description": "Require outbound publicAccessRules.defaultAction Deny. Missing evidence also fails. Approved connection, gateway, Git and managed-private-endpoint exceptions and runtime exfiltration paths need separate review and controlled testing.",
+      "itemType": "none",
+      "tags": ["security", "waf", "waf-network", "workspace", "networking", "network-isolation"],
+      "test": [
+        {
+          "let": [
+            { "response": { "apiget": "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/networking/communicationPolicy" } },
+            {
+              "and": [
+                { "===": [{ "var": "response.outbound.publicAccessRules.defaultAction" }, "Deny"] },
+                { "!": [{ "var": "response.errorCode" }] }
+              ]
+            }
+          ]
+        },
+        true
+      ]
+    }
+  ]
+}
