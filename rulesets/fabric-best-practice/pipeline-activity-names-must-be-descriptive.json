@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/NatVanG/fab-inspector-test-harness/f651610a319d09d8710ef0549ab52bb1b32a7dc8/.ai-assets/RuleSchemas/fab-inspector-rules.schema.json",
+  "$schema": "https://github.com/NatVanG/fab-inspector/blob/main/schema/fab-inspector-rules.schema.json",
   "name": "Data Pipeline Activity Names Must Be Descriptive",
   "description": "Returns activity names that match default Fabric naming patterns.",
   "rules": [
