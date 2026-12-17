@@ -1,0 +1,16 @@
+{
+  "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/encryption": {
+    "encryptionDetail": {
+      "encryptionStatus": "Active",
+      "keyIdentifier": "https://waf-fixture-vault.vault.azure.net/keys/workspace-key/"
+    },
+    "workspaceEncryptionItemsDetails": [
+      {
+        "encryptionStatus": "Active",
+        "items": [
+          { "id": "66666666-6666-4666-8666-666666666666", "type": "CopyJob", "displayName": "Fixture copy job" }
+        ]
+      }
+    ]
+  }
+}

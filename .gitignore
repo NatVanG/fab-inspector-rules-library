@@ -1,2 +1,4 @@
 /dist/
 /node_modules/
+scripts/__pycache__/
+test/__pycache__/

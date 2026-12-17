@@ -161,11 +161,21 @@ principals, and some firewall/resource-instance restrictions. Review those rules
 assumptions and obtain policy approval rather than treating every omitted check
 as a new requirement.
 
-These profiles have no matching pass/fail fixture suites yet, so the required
-CI fixture gate blocks publication. The fixture runner currently expects one
-rule per suite; validating these multi-rule profiles also requires an explicitly
-reviewed testing strategy. Metadata and site-build validation do not establish
-runtime behavior, API permissions, or platform support.
+The matching suites in `test/rule-fixtures/WAF-security/` contain 27 synthetic
+API-response cases covering all 11 rules. Each case executes the complete
+profile and asserts a boolean result for every rule ID; every rule must have
+both passing and failing cases. Cases distinguish usable evidence from policy
+compliance and cover missing/error responses, incomplete role pagination,
+tenant write access, absent admins, CMK transitions and versioned keys,
+omitted/empty/malformed item groups, and missing network directions.
+Microsoft Learn Core API v1 and CMK documentation sources are recorded in each
+suite's `expected.json`. Deliberately invalid responses test evidence rejection;
+these fixtures are not deployable Fabric items.
+
+The runner mocks API responses using the same offline Notebook approach as the
+best-practice collection, accepting both scalar and array-form `apiget` calls.
+It does not contact Fabric or Key Vault. Fixture validation does not establish
+API permissions, platform support, effective security, or WAF compliance.
 
 ## Local development
 
@@ -182,21 +192,38 @@ after changing rulesets or files under `web/`; the preview serves `dist/`.
 Serve over HTTP rather than opening `index.html` directly so the browser can
 fetch the generated catalog and JSON files.
 
-Rule fixture tests run only through GitHub Actions, using the published
-`ghcr.io/natvang/fab-inspector:latest` Docker image. The workflow invokes
-`scripts/test-rule-fixtures.py`; no PowerShell dependencies are needed.
+Rule fixture tests run through GitHub Actions using the published Fab Inspector
+Docker image. Set the repository Actions variable `FAB_INSPECTOR_VERSION` to
+an image tag such as `v4.2.0` for pull requests and pushes. A manual workflow
+run can override it with the `fab_inspector_version` input; if neither is set,
+the tag defaults to `latest`. The workflow pulls, inspects, and tests the same
+image. It invokes `scripts/run-rule-fixtures.py`; no PowerShell dependencies
+are needed.
 Each ruleset matches a fixture folder
 by its relative path and filename without `.json`: for example,
 `rulesets/fabric-best-practice/approved-custom-theme-enforcement.json` uses
 `test/rule-fixtures/fabric-best-practice/approved-custom-theme-enforcement/`.
-Each folder contains `pass/`, `fail/`, and `expected.json`. Missing fixtures
-fail the workflow; illustrative rulesets under `rulesets/samples/` are skipped
-when they have no fixtures.
+Single-rule folders contain `pass/`, `fail/`, and `expected.json` with a
+`ruleId`. Multi-rule suites use a `cases` object in `expected.json`, mapping
+each case folder name to an explicit boolean outcome for every source rule ID.
+Each case folder contains its fixture files (`api-responses.json` for API
+profiles). Missing/extra rule IDs, non-boolean expectations or results, missing
+results, and rules without both passing and failing cases fail the workflow.
+Missing fixtures also fail; illustrative rulesets under `rulesets/samples/`
+are skipped when they have no fixtures.
+
+The fixture runner's regression tests use the Python standard library and run
+in CI before container execution. Run them locally with:
+
+```sh
+python -m unittest discover -s test -p 'test_*.py'
+```
 
 The workflow invokes the container without networking and mounts the rules,
 fixtures, and temporary output. The mutable `latest` tag follows new Fab
 Inspector releases, so test results can change without repository changes.
-GitHub Actions logs the pulled image digest for traceability.
+GitHub Actions logs the pulled image digest for traceability; pin a version tag
+to select a specific release.
 
 ## Discovery index for agents
 

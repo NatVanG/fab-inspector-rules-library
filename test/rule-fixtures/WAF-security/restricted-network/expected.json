@@ -1,0 +1,43 @@
+{
+  "description": "Synthetic Fabric Core v1 responses. Allow is valid evidence but fails restricted-network policy; missing directions are not defaulted.",
+  "sources": [
+    "https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/get-network-communication-policy"
+  ],
+  "cases": {
+    "pass": {
+      "WAF_NETWORK_EVIDENCE": true,
+      "WAF_INBOUND_DEFAULT_DENY": true,
+      "WAF_OUTBOUND_DEFAULT_DENY": true
+    },
+    "fail": {
+      "WAF_NETWORK_EVIDENCE": false,
+      "WAF_INBOUND_DEFAULT_DENY": false,
+      "WAF_OUTBOUND_DEFAULT_DENY": false
+    },
+    "allow-public": {
+      "WAF_NETWORK_EVIDENCE": true,
+      "WAF_INBOUND_DEFAULT_DENY": false,
+      "WAF_OUTBOUND_DEFAULT_DENY": false
+    },
+    "missing-inbound": {
+      "WAF_NETWORK_EVIDENCE": false,
+      "WAF_INBOUND_DEFAULT_DENY": false,
+      "WAF_OUTBOUND_DEFAULT_DENY": true
+    },
+    "missing-outbound": {
+      "WAF_NETWORK_EVIDENCE": false,
+      "WAF_INBOUND_DEFAULT_DENY": true,
+      "WAF_OUTBOUND_DEFAULT_DENY": false
+    },
+    "missing-evidence": {
+      "WAF_NETWORK_EVIDENCE": false,
+      "WAF_INBOUND_DEFAULT_DENY": false,
+      "WAF_OUTBOUND_DEFAULT_DENY": false
+    },
+    "api-error": {
+      "WAF_NETWORK_EVIDENCE": false,
+      "WAF_INBOUND_DEFAULT_DENY": false,
+      "WAF_OUTBOUND_DEFAULT_DENY": false
+    }
+  }
+}

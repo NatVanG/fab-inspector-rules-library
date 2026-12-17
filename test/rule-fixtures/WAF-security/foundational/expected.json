@@ -1,0 +1,57 @@
+{
+  "description": "Synthetic Fabric Core v1 responses. Every case asserts every profile rule; passing role evidence does not imply compliant access.",
+  "sources": [
+    "https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/get-workspace",
+    "https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/list-workspace-role-assignments"
+  ],
+  "cases": {
+    "pass": {
+      "WAF_WORKSPACE_EVIDENCE": true,
+      "WAF_ROLE_EVIDENCE": true,
+      "WAF_NO_TENANT_WRITE_ACCESS": true,
+      "WAF_WORKSPACE_ADMIN_PRESENT": true
+    },
+    "fail": {
+      "WAF_WORKSPACE_EVIDENCE": false,
+      "WAF_ROLE_EVIDENCE": false,
+      "WAF_NO_TENANT_WRITE_ACCESS": false,
+      "WAF_WORKSPACE_ADMIN_PRESENT": false
+    },
+    "tenant-write": {
+      "WAF_WORKSPACE_EVIDENCE": true,
+      "WAF_ROLE_EVIDENCE": true,
+      "WAF_NO_TENANT_WRITE_ACCESS": false,
+      "WAF_WORKSPACE_ADMIN_PRESENT": true
+    },
+    "no-admin": {
+      "WAF_WORKSPACE_EVIDENCE": true,
+      "WAF_ROLE_EVIDENCE": true,
+      "WAF_NO_TENANT_WRITE_ACCESS": true,
+      "WAF_WORKSPACE_ADMIN_PRESENT": false
+    },
+    "incomplete-roles": {
+      "WAF_WORKSPACE_EVIDENCE": true,
+      "WAF_ROLE_EVIDENCE": false,
+      "WAF_NO_TENANT_WRITE_ACCESS": false,
+      "WAF_WORKSPACE_ADMIN_PRESENT": false
+    },
+    "unknown-role": {
+      "WAF_WORKSPACE_EVIDENCE": true,
+      "WAF_ROLE_EVIDENCE": false,
+      "WAF_NO_TENANT_WRITE_ACCESS": false,
+      "WAF_WORKSPACE_ADMIN_PRESENT": false
+    },
+    "missing-evidence": {
+      "WAF_WORKSPACE_EVIDENCE": false,
+      "WAF_ROLE_EVIDENCE": false,
+      "WAF_NO_TENANT_WRITE_ACCESS": false,
+      "WAF_WORKSPACE_ADMIN_PRESENT": false
+    },
+    "api-error": {
+      "WAF_WORKSPACE_EVIDENCE": false,
+      "WAF_ROLE_EVIDENCE": false,
+      "WAF_NO_TENANT_WRITE_ACCESS": false,
+      "WAF_WORKSPACE_ADMIN_PRESENT": false
+    }
+  }
+}

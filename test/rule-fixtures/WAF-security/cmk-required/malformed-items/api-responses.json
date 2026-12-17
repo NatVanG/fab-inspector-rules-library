@@ -1,0 +1,9 @@
+{
+  "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/encryption": {
+    "encryptionDetail": {
+      "encryptionStatus": "Active",
+      "keyIdentifier": "https://waf-fixture-vault.vault.azure.net/keys/workspace-key"
+    },
+    "workspaceEncryptionItemsDetails": null
+  }
+}
