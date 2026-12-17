@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/NatVanG/fab-inspector-test-harness/f651610a319d09d8710ef0549ab52bb1b32a7dc8/.ai-assets/RuleSchemas/fab-inspector-rules.schema.json",
+  "$schema": "https://github.com/NatVanG/fab-inspector/blob/main/schema/fab-inspector-rules.schema.json",
   "name": "Notebook Missing Default Lakehouse Dependency",
   "description": "Returns the notebook file when no default Lakehouse dependency pattern is found in the metadata block.",
   "rules": [

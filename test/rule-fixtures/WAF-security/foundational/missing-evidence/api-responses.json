@@ -1,0 +1,4 @@
+{
+  "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}": {},
+  "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/roleAssignments": {}
+}

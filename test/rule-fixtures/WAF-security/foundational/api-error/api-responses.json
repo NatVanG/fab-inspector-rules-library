@@ -1,0 +1,10 @@
+{
+  "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}": {
+    "errorCode": "UnknownError",
+    "message": "Synthetic workspace API error."
+  },
+  "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/roleAssignments": {
+    "errorCode": "UnknownError",
+    "message": "Synthetic role-assignment API error."
+  }
+}

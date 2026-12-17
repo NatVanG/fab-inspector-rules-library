@@ -1,0 +1,8 @@
+{
+  "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/encryption": {
+    "encryptionDetail": {
+      "encryptionStatus": "Active",
+      "keyIdentifier": "https://waf-fixture-hsm.managedhsm.azure.net/keys/workspace-key"
+    }
+  }
+}

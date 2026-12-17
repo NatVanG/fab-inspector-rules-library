@@ -1,0 +1,20 @@
+{
+  "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/encryption": {
+    "encryptionDetail": {
+      "encryptionStatus": "EnableInProgress",
+      "keyIdentifier": "https://waf-fixture-vault.vault.azure.net/keys/workspace-key"
+    },
+    "previousEncryptionDetail": {
+      "encryptionStatus": "Active",
+      "keyIdentifier": "https://waf-fixture-vault.vault.azure.net/keys/previous-key"
+    },
+    "workspaceEncryptionItemsDetails": [
+      {
+        "encryptionStatus": "EnableInProgress",
+        "items": [
+          { "id": "66666666-6666-4666-8666-666666666666", "type": "CopyJob" }
+        ]
+      }
+    ]
+  }
+}

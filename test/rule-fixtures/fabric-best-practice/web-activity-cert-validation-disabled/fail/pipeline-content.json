@@ -18,6 +18,24 @@
           "url": "https://hooks.contoso.com/notify",
           "method": "POST"
         }
+      },
+      {
+        "name": "ConditionalBranch",
+        "type": "IfCondition",
+        "typeProperties": {
+          "expression": { "value": "@equals(1, 1)", "type": "Expression" },
+          "ifFalseActivities": [
+            {
+              "name": "NestedExternalCall",
+              "type": "WebActivity",
+              "typeProperties": {
+                "url": "https://api.contoso.com/v1/nested",
+                "method": "GET",
+                "disableCertValidation": true
+              }
+            }
+          ]
+        }
       }
     ]
   }

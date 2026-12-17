@@ -11,6 +11,24 @@
           "secureInput": false,
           "secureOutput": false
         }
+      },
+      {
+        "name": "SwitchRoute",
+        "type": "Switch",
+        "typeProperties": {
+          "on": { "value": "@pipeline().parameters.route", "type": "Expression" },
+          "defaultActivities": [
+            {
+              "name": "NestedCopyWithoutSecureIO",
+              "type": "Copy",
+              "typeProperties": {},
+              "policy": {
+                "secureInput": false,
+                "secureOutput": false
+              }
+            }
+          ]
+        }
       }
     ]
   }

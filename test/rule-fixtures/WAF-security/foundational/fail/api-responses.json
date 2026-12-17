@@ -1,0 +1,14 @@
+{
+  "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}": {
+    "id": "11111111-1111-4111-8111-111111111111",
+    "type": "Personal"
+  },
+  "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/roleAssignments": {
+    "value": [
+      {
+        "principal": { "id": "55555555-5555-4555-8555-555555555555", "type": "EntireTenant" },
+        "role": "Contributor"
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "description": "Synthetic Fabric Core v1 responses, including documented steady-state omission and in-progress item groups. Invalid responses are deliberate negative cases; key URIs are never contacted.",
+  "sources": [
+    "https://learn.microsoft.com/en-us/rest/api/fabric/core/workspaces/get-workspace-encryption",
+    "https://learn.microsoft.com/en-us/fabric/security/workspace-customer-managed-keys"
+  ],
+  "cases": {
+    "pass": {
+      "WAF_CMK_EVIDENCE": true,
+      "WAF_CMK_ACTIVE": true,
+      "WAF_CMK_KEY_IDENTIFIER": true,
+      "WAF_CMK_REPORTED_ITEMS_ACTIVE": true
+    },
+    "fail": {
+      "WAF_CMK_EVIDENCE": false,
+      "WAF_CMK_ACTIVE": false,
+      "WAF_CMK_KEY_IDENTIFIER": false,
+      "WAF_CMK_REPORTED_ITEMS_ACTIVE": false
+    },
+    "disabled": {
+      "WAF_CMK_EVIDENCE": true,
+      "WAF_CMK_ACTIVE": false,
+      "WAF_CMK_KEY_IDENTIFIER": false,
+      "WAF_CMK_REPORTED_ITEMS_ACTIVE": false
+    },
+    "in-progress": {
+      "WAF_CMK_EVIDENCE": true,
+      "WAF_CMK_ACTIVE": false,
+      "WAF_CMK_KEY_IDENTIFIER": true,
+      "WAF_CMK_REPORTED_ITEMS_ACTIVE": false
+    },
+    "versioned-key": {
+      "WAF_CMK_EVIDENCE": true,
+      "WAF_CMK_ACTIVE": true,
+      "WAF_CMK_KEY_IDENTIFIER": false,
+      "WAF_CMK_REPORTED_ITEMS_ACTIVE": true
+    },
+    "omitted-items": {
+      "WAF_CMK_EVIDENCE": true,
+      "WAF_CMK_ACTIVE": true,
+      "WAF_CMK_KEY_IDENTIFIER": true,
+      "WAF_CMK_REPORTED_ITEMS_ACTIVE": true
+    },
+    "empty-items": {
+      "WAF_CMK_EVIDENCE": true,
+      "WAF_CMK_ACTIVE": true,
+      "WAF_CMK_KEY_IDENTIFIER": true,
+      "WAF_CMK_REPORTED_ITEMS_ACTIVE": true
+    },
+    "malformed-items": {
+      "WAF_CMK_EVIDENCE": true,
+      "WAF_CMK_ACTIVE": true,
+      "WAF_CMK_KEY_IDENTIFIER": true,
+      "WAF_CMK_REPORTED_ITEMS_ACTIVE": false
+    },
+    "inactive-items": {
+      "WAF_CMK_EVIDENCE": true,
+      "WAF_CMK_ACTIVE": true,
+      "WAF_CMK_KEY_IDENTIFIER": true,
+      "WAF_CMK_REPORTED_ITEMS_ACTIVE": false
+    },
+    "missing-item-id": {
+      "WAF_CMK_EVIDENCE": true,
+      "WAF_CMK_ACTIVE": true,
+      "WAF_CMK_KEY_IDENTIFIER": true,
+      "WAF_CMK_REPORTED_ITEMS_ACTIVE": false
+    },
+    "missing-evidence": {
+      "WAF_CMK_EVIDENCE": false,
+      "WAF_CMK_ACTIVE": false,
+      "WAF_CMK_KEY_IDENTIFIER": false,
+      "WAF_CMK_REPORTED_ITEMS_ACTIVE": false
+    },
+    "api-error": {
+      "WAF_CMK_EVIDENCE": false,
+      "WAF_CMK_ACTIVE": false,
+      "WAF_CMK_KEY_IDENTIFIER": false,
+      "WAF_CMK_REPORTED_ITEMS_ACTIVE": false
+    }
+  }
+}

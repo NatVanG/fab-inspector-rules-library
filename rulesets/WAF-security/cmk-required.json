@@ -1,0 +1,133 @@
+{
+  "$schema": "https://github.com/NatVanG/fab-inspector/blob/main/schema/fab-inspector-rules.schema.json",
+  "name": "WAF Security: Customer-Managed Key Requirements",
+  "description": "Workspace API checks for usable customer-managed key (CMK) evidence, active encryption, a versionless key identifier, and active reported item groups. Select only where CMK is required and supported. Does not validate key lifecycle, key approval, or exhaustive per-artifact encryption coverage.",
+  "rules": [
+    {
+      "id": "WAF_CMK_EVIDENCE",
+      "name": "CMK status evidence is structurally usable",
+      "description": "Require a documented encryptionDetail.encryptionStatus. Missing status, unknown values and API errors are evidence gaps. Disabled is recognized evidence, not compliance with the CMK-required profile. Confirm supported capacity, region, and item types before selecting this profile.",
+      "itemType": "none",
+      "tags": ["security", "waf", "waf-encryption", "workspace", "encryption", "customer-managed-keys", "evidence"],
+      "test": [
+        {
+          "let": [
+            { "response": { "apiget": "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/encryption" } },
+            {
+              "and": [
+                { "in": [{ "var": "response.encryptionDetail.encryptionStatus" }, ["Disabled", "Active", "EnableInProgress", "DisableInProgress", "Failed"]] },
+                { "!": [{ "var": "response.errorCode" }] }
+              ]
+            }
+          ]
+        },
+        true
+      ]
+    },
+    {
+      "id": "WAF_CMK_ACTIVE",
+      "name": "CMK-required workspace reports active encryption",
+      "description": "Require current encryptionDetail.encryptionStatus Active. Disabled, transitions, failure, and missing evidence fail this steady-state requirement. A previous active key does not satisfy the current status. This does not assert CMK support for every artifact or encryption in use.",
+      "itemType": "none",
+      "tags": ["security", "waf", "waf-encryption", "workspace", "encryption", "customer-managed-keys"],
+      "test": [
+        {
+          "let": [
+            { "response": { "apiget": "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/encryption" } },
+            {
+              "and": [
+                { "===": [{ "var": "response.encryptionDetail.encryptionStatus" }, "Active"] },
+                { "!": [{ "var": "response.errorCode" }] }
+              ]
+            }
+          ]
+        },
+        true
+      ]
+    },
+    {
+      "id": "WAF_CMK_KEY_IDENTIFIER",
+      "name": "CMK-required workspace reports a versionless key identifier",
+      "description": "Require a versionless HTTPS Azure Key Vault or Managed HSM key URI in encryptionDetail.keyIdentifier. This starter checks documented public-cloud hosts only. Syntax is not key approval, vault availability, rotation, revocation, key expiry, or access-policy validation. The URI is not contacted.",
+      "itemType": "none",
+      "tags": ["security", "waf", "waf-encryption", "workspace", "encryption", "customer-managed-keys", "key-vault"],
+      "test": [
+        {
+          "let": [
+            { "response": { "apiget": "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/encryption" } },
+            {
+              "and": [
+                { "===": [{ "typeof": [{ "var": "response.encryptionDetail.keyIdentifier" }] }, "string"] },
+                { ">": [{ "strcontains": [{ "var": "response.encryptionDetail.keyIdentifier" }, "^https://[A-Za-z0-9-]+\\.(vault|managedhsm)\\.azure\\.net/keys/[A-Za-z0-9-]+/?$"] }, 0] },
+                { "!": [{ "var": "response.errorCode" }] }
+              ]
+            }
+          ]
+        },
+        true
+      ]
+    },
+    {
+      "id": "WAF_CMK_REPORTED_ITEMS_ACTIVE",
+      "name": "Every reported CMK item group is active",
+      "description": "Require every reported workspaceEncryptionItemsDetails group to be active and contain identifiable items. The API may omit this optional collection in a steady state; omission is allowed only with current workspace status Active. An explicit malformed collection fails. These are reported groups, not proof of exhaustive per-artifact encryption coverage.",
+      "itemType": "none",
+      "tags": ["security", "waf", "waf-encryption", "workspace", "encryption", "customer-managed-keys"],
+      "test": [
+        {
+          "let": [
+            { "response": { "apiget": "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/encryption" } },
+            {
+              "and": [
+                { "===": [{ "var": "response.encryptionDetail.encryptionStatus" }, "Active"] },
+                { "!": [{ "var": "response.errorCode" }] },
+                {
+                  "if": [
+                    { "hasprop": [{ "var": "response" }, "workspaceEncryptionItemsDetails"] },
+                    {
+                      "and": [
+                        { "===": [{ "typeof": [{ "var": "response.workspaceEncryptionItemsDetails" }] }, "array"] },
+                        {
+                          "or": [
+                            { "===": [{ "count": [{ "var": "response.workspaceEncryptionItemsDetails" }] }, 0] },
+                            {
+                              "all": [
+                                { "var": "response.workspaceEncryptionItemsDetails" },
+                                {
+                                  "and": [
+                                    { "===": [{ "var": "encryptionStatus" }, "Active"] },
+                                    { "===": [{ "typeof": [{ "var": "items" }] }, "array"] },
+                                    { ">": [{ "count": [{ "var": "items" }] }, 0] },
+                                    {
+                                      "all": [
+                                        { "var": "items" },
+                                        {
+                                          "and": [
+                                            { "===": [{ "typeof": [{ "var": "id" }] }, "string"] },
+                                            { "!": [{ "isnullorempty": [{ "var": "id" }] }] },
+                                            { "===": [{ "typeof": [{ "var": "type" }] }, "string"] },
+                                            { "!": [{ "isnullorempty": [{ "var": "type" }] }] }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    true
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        true
+      ]
+    }
+  ]
+}

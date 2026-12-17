@@ -1,0 +1,155 @@
+{
+  "$schema": "https://github.com/NatVanG/fab-inspector/blob/main/schema/fab-inspector-rules.schema.json",
+  "name": "WAF Security: Foundational Workspace Checks",
+  "description": "Baseline workspace API checks for regular workspace identity, usable and complete role-assignment evidence, no entire-tenant write roles, and an explicit administrator. Does not approve principals, expand group membership, or assess effective access and item-level sharing.",
+  "rules": [
+    {
+      "id": "WAF_WORKSPACE_EVIDENCE",
+      "name": "Workspace security checks target a regular workspace",
+      "description": "Require workspace identity metadata and type Workspace. Missing metadata, personal workspaces, and API error bodies are not supported security evidence. This does not approve the capacity region or prove workload isolation.",
+      "itemType": "none",
+      "tags": ["security", "waf", "waf-baseline", "workspace", "evidence"],
+      "test": [
+        {
+          "let": [
+            { "response": { "apiget": "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}" } },
+            {
+              "and": [
+                { "===": [{ "typeof": [{ "var": "response.id" }] }, "string"] },
+                { ">": [{ "strcontains": [{ "var": "response.id" }, "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"] }, 0] },
+                { "===": [{ "var": "response.type" }, "Workspace"] },
+                { "!": [{ "var": "response.errorCode" }] }
+              ]
+            }
+          ]
+        },
+        true
+      ]
+    },
+    {
+      "id": "WAF_ROLE_EVIDENCE",
+      "name": "Workspace role evidence is nonempty and structurally usable",
+      "description": "Require a nonempty roleAssignments value array, assignment/principal IDs, recognized roles and principal types, and no outstanding continuation. Treat missing fields, API errors, unknown enum values, or incomplete pagination as evidence gaps, not compliant access.",
+      "itemType": "none",
+      "tags": ["security", "waf", "waf-identity", "workspace", "identity", "access-control", "evidence"],
+      "test": [
+        {
+          "let": [
+            { "response": { "apiget": "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/roleAssignments" } },
+            {
+              "and": [
+                { "===": [{ "typeof": [{ "var": "response.value" }] }, "array"] },
+                { ">": [{ "count": [{ "var": "response.value" }] }, 0] },
+                { "!": [{ "var": "response.errorCode" }] },
+                { "!": [{ "var": "response.continuationToken" }] },
+                { "!": [{ "var": "response.continuationUri" }] },
+                {
+                  "all": [
+                    { "var": "response.value" },
+                    {
+                      "and": [
+                        { "===": [{ "typeof": [{ "var": "id" }] }, "string"] },
+                        { "!": [{ "isnullorempty": [{ "var": "id" }] }] },
+                        { "===": [{ "typeof": [{ "var": "principal.id" }] }, "string"] },
+                        { "!": [{ "isnullorempty": [{ "var": "principal.id" }] }] },
+                        { "in": [{ "var": "role" }, ["Admin", "Member", "Contributor", "Viewer"]] },
+                        { "in": [{ "var": "principal.type" }, ["User", "Group", "ServicePrincipal", "ServicePrincipalProfile", "EntireTenant"]] }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        true
+      ]
+    },
+    {
+      "id": "WAF_NO_TENANT_WRITE_ACCESS",
+      "name": "Entire-tenant principals have no workspace write role",
+      "description": "Review returned assignment and principal IDs. Remove EntireTenant Admin, Member, or Contributor grants only through a separately approved access change. Missing/invalid evidence fails; WAF_ROLE_EVIDENCE must also pass. This does not expand groups or assess item sharing.",
+      "itemType": "none",
+      "tags": ["security", "waf", "waf-identity", "workspace", "identity", "access-control"],
+      "test": [
+        {
+          "let": [
+            { "response": { "apiget": "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/roleAssignments" } },
+            {
+              "if": [
+                {
+                  "and": [
+                    { "===": [{ "typeof": [{ "var": "response.value" }] }, "array"] },
+                    { ">": [{ "count": [{ "var": "response.value" }] }, 0] },
+                    { "!": [{ "var": "response.errorCode" }] },
+                    { "!": [{ "var": "response.continuationToken" }] },
+                    { "!": [{ "var": "response.continuationUri" }] }
+                  ]
+                },
+                {
+                  "map": [
+                    {
+                      "filter": [
+                        { "var": "response.value" },
+                        {
+                          "or": [
+                            { "!": [{ "in": [{ "var": "role" }, ["Admin", "Member", "Contributor", "Viewer"]] }] },
+                            { "!": [{ "in": [{ "var": "principal.type" }, ["User", "Group", "ServicePrincipal", "ServicePrincipalProfile", "EntireTenant"]] }] },
+                            {
+                              "and": [
+                                { "===": [{ "var": "principal.type" }, "EntireTenant"] },
+                                { "!==": [{ "var": "role" }, "Viewer"] }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    { "torecord": ["assignmentId", { "var": "id" }, "principalId", { "var": "principal.id" }, "principalType", { "var": "principal.type" }, "role", { "var": "role" }] }
+                  ]
+                },
+                ["Missing, invalid, or incomplete role evidence"]
+              ]
+            }
+          ]
+        },
+        []
+      ]
+    },
+    {
+      "id": "WAF_WORKSPACE_ADMIN_PRESENT",
+      "name": "Workspace has an explicit administrative owner",
+      "description": "Require at least one Admin assignment with a principal ID. Missing/invalid/incomplete evidence fails. This is an ownership availability check, not approval of any admin, a recommended admin count, proof of PIM, or evaluation of effective access.",
+      "itemType": "none",
+      "tags": ["security", "waf", "waf-identity", "workspace", "identity", "access-control"],
+      "test": [
+        {
+          "let": [
+            { "response": { "apiget": "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/roleAssignments" } },
+            {
+              "and": [
+                { "===": [{ "typeof": [{ "var": "response.value" }] }, "array"] },
+                { "!": [{ "var": "response.errorCode" }] },
+                { "!": [{ "var": "response.continuationToken" }] },
+                { "!": [{ "var": "response.continuationUri" }] },
+                {
+                  "some": [
+                    { "var": "response.value" },
+                    {
+                      "and": [
+                        { "===": [{ "var": "role" }, "Admin"] },
+                        { "===": [{ "typeof": [{ "var": "principal.id" }] }, "string"] },
+                        { "!": [{ "isnullorempty": [{ "var": "principal.id" }] }] }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        true
+      ]
+    }
+  ]
+}

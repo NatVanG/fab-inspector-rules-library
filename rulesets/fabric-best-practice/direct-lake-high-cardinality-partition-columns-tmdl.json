@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/NatVanG/fab-inspector-test-harness/f651610a319d09d8710ef0549ab52bb1b32a7dc8/.ai-assets/RuleSchemas/fab-inspector-rules.schema.json",
+  "$schema": "https://github.com/NatVanG/fab-inspector/blob/main/schema/fab-inspector-rules.schema.json",
   "name": "Direct Lake Tables Must Not Partition on High-Cardinality Columns (TMDL)",
   "description": "TMDL variant of rule 35. Returns the table .tmdl file name when a column/partition is annotated 'highCardinality = true'. Remove high-cardinality columns from Direct Lake partition keys.",
   "rules": [

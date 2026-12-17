@@ -1,0 +1,6 @@
+{
+  "https://api.fabric.microsoft.com/v1/workspaces/{context-fabricworkspace}/encryption": {
+    "errorCode": "UnknownError",
+    "message": "Synthetic encryption API error."
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/NatVanG/fab-inspector-test-harness/f651610a319d09d8710ef0549ab52bb1b32a7dc8/.ai-assets/RuleSchemas/fab-inspector-rules.schema.json",
+  "$schema": "https://github.com/NatVanG/fab-inspector/blob/main/schema/fab-inspector-rules.schema.json",
   "name": "Entire Tenant Must Not Have a Privileged Workspace Role",
   "description": "Returns tenant-wide principals assigned Admin, Member, or Contributor. Remove broad tenant access and grant the minimum role to specific groups or principals.",
   "rules": [
@@ -9,7 +9,6 @@
       "name": "Entire Tenant Must Not Have a Privileged Workspace Role",
       "description": "Returns tenant-wide principals assigned Admin, Member, or Contributor. Remove broad tenant access and grant the minimum role to specific groups or principals.",
       "itemType": "none",
-      "logType": "error",
       "test": [
         {
           "let": [
