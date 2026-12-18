@@ -1,0 +1,9 @@
+{
+  "ruleId": "REPORT_VISUAL_HEADERS_ON_SLICERS_AND_NAVIGATORS",
+  "description": "Pass: the slicer and page navigator have their headers turned off. Fail: one slicer has no header setting and one bookmark navigator has its header turned on.",
+  "pass": [],
+  "fail": [
+    "BookmarkNav",
+    "RegionSlicer"
+  ]
+}

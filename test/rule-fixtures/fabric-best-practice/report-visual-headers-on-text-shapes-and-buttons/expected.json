@@ -1,0 +1,9 @@
+{
+  "ruleId": "REPORT_VISUAL_HEADERS_ON_TEXT_SHAPES_AND_BUTTONS",
+  "description": "Pass: the text box has no header setting and the button has its header turned off. Fail: a text box and a shape have their headers turned on.",
+  "pass": [],
+  "fail": [
+    "Divider",
+    "Heading"
+  ]
+}

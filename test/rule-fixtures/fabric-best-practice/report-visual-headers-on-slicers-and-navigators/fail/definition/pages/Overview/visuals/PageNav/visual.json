@@ -1,0 +1,28 @@
+{
+  "name": "PageNav",
+  "position": {
+    "x": 600,
+    "y": 0,
+    "z": 2,
+    "width": 280,
+    "height": 200
+  },
+  "visual": {
+    "visualType": "pageNavigator",
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

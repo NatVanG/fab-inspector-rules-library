@@ -1,0 +1,14 @@
+{
+  "name": "HiddenChart",
+  "position": {
+    "x": 600,
+    "y": 0,
+    "z": 2,
+    "width": 280,
+    "height": 200
+  },
+  "visual": {
+    "visualType": "lineChart"
+  },
+  "isHidden": true
+}

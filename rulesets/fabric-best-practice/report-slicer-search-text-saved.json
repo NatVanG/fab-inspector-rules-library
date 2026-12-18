@@ -1,0 +1,59 @@
+{
+  "$schema": "https://github.com/NatVanG/fab-inspector/blob/main/schema/fab-inspector-rules.schema.json",
+  "name": "Slicers saved with search text",
+  "description": "Returns the names of slicers on each page saved with text in their search box (objects.general selfFilter). Saved search text narrows the slicer's list for every report consumer without being obvious. Clear the search box before saving.",
+  "rules": [
+    {
+      "id": "REPORT_SLICER_SEARCH_TEXT_SAVED",
+      "tags": [
+        "reporting",
+        "filters",
+        "usability"
+      ],
+      "name": "Slicers saved with search text",
+      "description": "Returns the names of slicers on each page saved with text in their search box (objects.general selfFilter). Saved search text narrows the slicer's list for every report consumer without being obvious. Clear the search box before saving.",
+      "itemType": "Report",
+      "logType": "warning",
+      "part": "Pages",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                {
+                  "part": "Visuals"
+                },
+                {
+                  "and": [
+                    {
+                      "in": [
+                        {
+                          "var": "visual.visualType"
+                        },
+                        [
+                          "slicer"
+                        ]
+                      ]
+                    },
+                    {
+                      "!!": [
+                        {
+                          "var": "visual.objects.general.0.properties.selfFilter"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "var": "name"
+            }
+          ]
+        },
+        {},
+        []
+      ]
+    }
+  ]
+}

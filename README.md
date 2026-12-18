@@ -107,7 +107,7 @@ sample files independently of the best-practice collection.
 ## Fabric best-practice rules
 
 `rulesets/fabric-best-practice/` contains 57 individually downloadable rules
-from the [Fab Inspector test harness](https://github.com/NatVanG/fab-inspector-test-harness/tree/f651610a319d09d8710ef0549ab52bb1b32a7dc8/fabric-best-practice-rules),
+imported from the [Fab Inspector test harness](https://github.com/NatVanG/fab-inspector-test-harness/tree/f651610a319d09d8710ef0549ab52bb1b32a7dc8/fabric-best-practice-rules),
 at revision `f651610a319d09d8710ef0549ab52bb1b32a7dc8`. It also includes the
 multi-rule `PBI-report-base-rules.json`, adapted from Fab Inspector's
 [`Rules/Base-rules.json`](https://github.com/NatVanG/fab-inspector/blob/main/Rules/Base-rules.json).
@@ -130,6 +130,33 @@ allowlists, scope, required API permissions, and other assumptions before use.
 
 Upstream rules 37–39, 43–50, and 53–55 are not included because they had no
 complete pass/fail fixture sets at the recorded revision.
+
+### Additional report rules
+
+Eight more single-rule `Report` files, named `report-*.json`, are adapted from
+the [fab-test PBIR custom rules](https://github.com/clientfirsttech/fab-test/blob/f3733cc2ad5a1a0486d9c8554e9d600c7eef90b9/src/fab_test/metadata/rules/pbi-inspector-custom-rules.json).
+Their IDs are renamed in this library's `REPORT_` style:
+
+| Rule ID | Source ID | Log type |
+|---|---|---|
+| `REPORT_NO_PYTHON_VISUALS` | `NO_PYTHON_VISUALS` | error |
+| `REPORT_NO_R_VISUALS` | `NO_R_VISUALS` | error |
+| `REPORT_VISUALS_MISSING_CUSTOM_TITLE` | `ENSURE_NON_DEFAULT_TITLES` | warning |
+| `REPORT_VISUAL_HEADERS_ON_SLICERS_AND_NAVIGATORS` | `NO_VISUAL_HEADERS_FOR_CERTAIN_VISUALS_1` | warning |
+| `REPORT_VISUAL_HEADERS_ON_TEXT_SHAPES_AND_BUTTONS` | `NO_VISUAL_HEADERS_FOR_CERTAIN_VISUALS_2` | warning |
+| `REPORT_SLICER_SEARCH_TEXT_SAVED` | `SLICER_SEARCH_INPUT_SHOULD_BE_EMPTY` | warning |
+| `REPORT_VISUAL_FILTERS_VISIBLE_IN_FILTER_PANE` | `NO_VISUAL_LEVEL_FILTERS_VISIBLE_IN_FILTER_PANEL` | warning |
+| `REPORT_VISUAL_FILTERS_UNLOCKED_IN_FILTER_PANE` | `NO_VISUAL_LEVEL_FILTERS_UNLOCKED_IN_FILTER_PANEL` | warning |
+
+The rule logic is unchanged from the source. The Python and R rules stay errors
+because Microsoft retires those visuals in May 2027. The others are style and
+usability conventions, so they are warnings here, where the source uses errors.
+`REPORT_NO_R_VISUALS` does not detect R-powered custom visuals, which also retire.
+
+Their synthetic PBIR fixtures are in
+`test/rule-fixtures/fabric-best-practice/report-*/`. The two filter-pane rules
+also have a `pane-off` case, which passes because the filter pane is turned off
+in `report.json`.
 
 ## WAF security profiles
 

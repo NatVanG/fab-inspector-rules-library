@@ -1,0 +1,9 @@
+{
+  "ruleId": "REPORT_VISUALS_MISSING_CUSTOM_TITLE",
+  "description": "Pass: the chart has a custom title and the untitled shape and hidden chart are excluded. Fail: one chart has no title and one has an empty title.",
+  "pass": [],
+  "fail": [
+    "EmptyTitleChart",
+    "UntitledChart"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://github.com/NatVanG/fab-inspector/blob/main/schema/fab-inspector-rules.schema.json",
+  "name": "Visuals without a custom title",
+  "description": "Returns the names of visible visuals on each page that have no non-empty custom title: a literal, a measure or an aggregation. A clear title helps screen-reader users and report maintainers. Shapes, images, visual groups and hidden visuals are excluded.",
+  "rules": [
+    {
+      "id": "REPORT_VISUALS_MISSING_CUSTOM_TITLE",
+      "tags": [
+        "reporting",
+        "visuals",
+        "accessibility"
+      ],
+      "name": "Visuals without a custom title",
+      "description": "Returns the names of visible visuals on each page that have no non-empty custom title: a literal, a measure or an aggregation. A clear title helps screen-reader users and report maintainers. Shapes, images, visual groups and hidden visuals are excluded.",
+      "itemType": "Report",
+      "logType": "warning",
+      "part": "Pages",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                {
+                  "part": "Visuals"
+                },
+                {
+                  "and": [
+                    {
+                      "!": [
+                        {
+                          "in": [
+                            {
+                              "var": "visual.visualType"
+                            },
+                            [
+                              "shape",
+                              "image"
+                            ]
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "!": [
+                        {
+                          "var": "visualGroup"
+                        }
+                      ]
+                    },
+                    {
+                      "!": [
+                        {
+                          "var": "isHidden"
+                        }
+                      ]
+                    },
+                    {
+                      "none": [
+                        {
+                          "var": "visual.visualContainerObjects.title"
+                        },
+                        {
+                          "or": [
+                            {
+                              "!!": [
+                                {
+                                  "var": "properties.text.expr.Aggregation"
+                                }
+                              ]
+                            },
+                            {
+                              "!!": [
+                                {
+                                  "var": "properties.text.expr.Measure"
+                                }
+                              ]
+                            },
+                            {
+                              "!=": [
+                                {
+                                  "var": "properties.text.expr.Literal.Value"
+                                },
+                                "''"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "var": "name"
+            }
+          ]
+        },
+        {},
+        []
+      ]
+    }
+  ]
+}

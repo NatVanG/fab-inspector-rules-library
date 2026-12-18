@@ -1,0 +1,19 @@
+{
+  "ruleId": "REPORT_VISUAL_FILTERS_VISIBLE_IN_FILTER_PANE",
+  "description": "Pass: every visual filter is hidden in view mode. Fail: one visible visual has a filter that is not hidden. Pane-off: the same visual passes when the filter pane is turned off.",
+  "cases": {
+    "pass": {
+      "REPORT_VISUAL_FILTERS_VISIBLE_IN_FILTER_PANE": true
+    },
+    "fail": {
+      "REPORT_VISUAL_FILTERS_VISIBLE_IN_FILTER_PANE": false
+    },
+    "pane-off": {
+      "REPORT_VISUAL_FILTERS_VISIBLE_IN_FILTER_PANE": true
+    }
+  },
+  "pass": [],
+  "fail": [
+    "Chart"
+  ]
+}

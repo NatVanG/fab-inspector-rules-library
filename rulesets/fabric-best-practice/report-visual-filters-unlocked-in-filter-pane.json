@@ -1,0 +1,79 @@
+{
+  "$schema": "https://github.com/NatVanG/fab-inspector/blob/main/schema/fab-inspector-rules.schema.json",
+  "name": "Visual-level filters unlocked in the filter pane",
+  "description": "Returns the names of visible visuals with a visual-level filter that is not locked in view mode (isLockedInViewMode). Report consumers should change only page and report filters. Returns nothing when the filter pane is turned off in report.json. Hidden visuals are excluded, because their filters never appear. Page and report filters are not checked.",
+  "rules": [
+    {
+      "id": "REPORT_VISUAL_FILTERS_UNLOCKED_IN_FILTER_PANE",
+      "tags": [
+        "reporting",
+        "filters",
+        "usability"
+      ],
+      "name": "Visual-level filters unlocked in the filter pane",
+      "description": "Returns the names of visible visuals with a visual-level filter that is not locked in view mode (isLockedInViewMode). Report consumers should change only page and report filters. Returns nothing when the filter pane is turned off in report.json. Hidden visuals are excluded, because their filters never appear. Page and report filters are not checked.",
+      "itemType": "Report",
+      "logType": "warning",
+      "part": "Report",
+      "test": [
+        {
+          "if": [
+            {
+              "!=": [
+                {
+                  "var": "filterPaneVisible"
+                },
+                "false"
+              ]
+            },
+            {
+              "map": [
+                {
+                  "filter": [
+                    {
+                      "part": "Visuals"
+                    },
+                    {
+                      "and": [
+                        {
+                          "!": [
+                            {
+                              "var": "isHidden"
+                            }
+                          ]
+                        },
+                        {
+                          "some": [
+                            {
+                              "var": "filterConfig.filters"
+                            },
+                            {
+                              "!=": [
+                                {
+                                  "var": "isLockedInViewMode"
+                                },
+                                true
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "var": "name"
+                }
+              ]
+            },
+            []
+          ]
+        },
+        {
+          "filterPaneVisible": "/objects/outspacePane/0/properties/visible/expr/Literal/Value"
+        },
+        []
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "ruleId": "REPORT_NO_PYTHON_VISUALS",
+  "description": "Pass: the page has only a built-in chart. Fail: the page has a visible and a hidden Python visual.",
+  "pass": [],
+  "fail": [
+    "HiddenPythonChart",
+    "PythonChart"
+  ]
+}

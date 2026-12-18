@@ -1,0 +1,32 @@
+{
+  "name": "Chart",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "width": 280,
+    "height": 200
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart"
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Sales"
+              }
+            },
+            "Property": "Region"
+          }
+        },
+        "type": "Categorical",
+        "isLockedInViewMode": true
+      }
+    ]
+  }
+}

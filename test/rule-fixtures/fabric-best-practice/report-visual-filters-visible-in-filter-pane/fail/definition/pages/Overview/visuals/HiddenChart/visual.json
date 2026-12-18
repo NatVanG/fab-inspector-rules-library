@@ -1,0 +1,32 @@
+{
+  "name": "HiddenChart",
+  "position": {
+    "x": 300,
+    "y": 0,
+    "z": 1,
+    "width": 280,
+    "height": 200
+  },
+  "visual": {
+    "visualType": "lineChart"
+  },
+  "isHidden": true,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Sales"
+              }
+            },
+            "Property": "Region"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

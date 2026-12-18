@@ -1,0 +1,9 @@
+{
+  "ruleId": "REPORT_NO_R_VISUALS",
+  "description": "Pass: the page has only a built-in chart. Fail: the page has a visible and a hidden R visual.",
+  "pass": [],
+  "fail": [
+    "HiddenRChart",
+    "RChart"
+  ]
+}
