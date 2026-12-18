@@ -1,0 +1,8 @@
+{
+  "ruleId": "REPORT_NO_R_VISUALS",
+  "description": "Pass: ThinReport, which has no script visuals. Fail: R and Python Visuals, saved by Power BI Desktop with one Python and one R visual. Both from fab-test commit f3733cc2ad5a1a0486d9c8554e9d600c7eef90b9 (MIT, see test/FAB-TEST-LICENSE).",
+  "pass": [],
+  "fail": [
+    "357357b4176c2d8354e4"
+  ]
+}

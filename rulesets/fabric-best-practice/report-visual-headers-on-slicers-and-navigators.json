@@ -1,0 +1,65 @@
+{
+  "$schema": "https://github.com/NatVanG/fab-inspector/blob/main/schema/fab-inspector-rules.schema.json",
+  "name": "Visual headers shown on slicers and navigators",
+  "description": "Returns the names of slicers, bookmark navigators and page navigators on each page whose visual header is not turned off. The header's icons get in the way of these controls. A visual with no header setting is flagged, because Power BI shows the header by default.",
+  "rules": [
+    {
+      "id": "REPORT_VISUAL_HEADERS_ON_SLICERS_AND_NAVIGATORS",
+      "tags": [
+        "reporting",
+        "visuals",
+        "usability"
+      ],
+      "name": "Visual headers shown on slicers and navigators",
+      "description": "Returns the names of slicers, bookmark navigators and page navigators on each page whose visual header is not turned off. The header's icons get in the way of these controls. A visual with no header setting is flagged, because Power BI shows the header by default.",
+      "itemType": "Report",
+      "logType": "warning",
+      "part": "Pages",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                {
+                  "part": "Visuals"
+                },
+                {
+                  "and": [
+                    {
+                      "in": [
+                        {
+                          "var": "visual.visualType"
+                        },
+                        [
+                          "bookmarkNavigator",
+                          "pageNavigator",
+                          "slicer"
+                        ]
+                      ]
+                    },
+                    {
+                      "!=": [
+                        {
+                          "var": [
+                            "visual.visualContainerObjects.visualHeader.0.properties.show.expr.Literal.Value",
+                            "true"
+                          ]
+                        },
+                        "false"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "var": "name"
+            }
+          ]
+        },
+        {},
+        []
+      ]
+    }
+  ]
+}

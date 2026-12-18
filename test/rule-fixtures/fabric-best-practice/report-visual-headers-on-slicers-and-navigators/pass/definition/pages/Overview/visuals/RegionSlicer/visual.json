@@ -1,0 +1,28 @@
+{
+  "name": "RegionSlicer",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "width": 280,
+    "height": 200
+  },
+  "visual": {
+    "visualType": "slicer",
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

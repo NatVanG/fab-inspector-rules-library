@@ -1,0 +1,56 @@
+{
+  "name": "ProductSlicer",
+  "position": {
+    "x": 300,
+    "y": 0,
+    "z": 1,
+    "width": 280,
+    "height": 200
+  },
+  "visual": {
+    "visualType": "slicer",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "selfFilter": {
+              "filter": {
+                "Version": 2,
+                "From": [
+                  {
+                    "Name": "p",
+                    "Entity": "Product",
+                    "Type": 0
+                  }
+                ],
+                "Where": [
+                  {
+                    "Condition": {
+                      "Contains": {
+                        "Left": {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "p"
+                              }
+                            },
+                            "Property": "Name"
+                          }
+                        },
+                        "Right": {
+                          "Literal": {
+                            "Value": "'bike'"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
