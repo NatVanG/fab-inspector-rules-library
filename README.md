@@ -153,10 +153,21 @@ because Microsoft retires those visuals in May 2027. The others are style and
 usability conventions, so they are warnings here, where the source uses errors.
 `REPORT_NO_R_VISUALS` does not detect R-powered custom visuals, which also retire.
 
-Their synthetic PBIR fixtures are in
-`test/rule-fixtures/fabric-best-practice/report-*/`. The two filter-pane rules
-also have a `pane-off` case, which passes because the filter pane is turned off
-in `report.json`.
+Their fixtures are in `test/rule-fixtures/fabric-best-practice/report-*/`.
+The Python, R and filter-pane fixtures are copies of two fab-test reports at the
+linked commit, without their `StaticResources/` base themes:
+
+- **Python and R rules:** the fail case is `R and Python Visuals.Report`,
+  saved by Power BI Desktop with one visual of each kind. The pass case is
+  `ThinReport.Report`, which has none.
+- **Filter-pane rules:** the fail case is `ThinReport.Report`, whose visual
+  filters cover the hidden and locked combinations. The pass case is the same
+  report with the filter pane turned off in `report.json`, the edit that
+  fab-test's own pane-off test makes.
+
+fab-test's MIT license is in `test/FAB-TEST-LICENSE`. The fixtures for the
+title, header and slicer-search rules are small synthetic reports written for
+this library, because fab-test has no fixtures for those rules.
 
 ## WAF security profiles
 

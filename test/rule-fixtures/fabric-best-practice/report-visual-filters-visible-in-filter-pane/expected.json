@@ -1,19 +1,11 @@
 {
   "ruleId": "REPORT_VISUAL_FILTERS_VISIBLE_IN_FILTER_PANE",
-  "description": "Pass: every visual filter is hidden in view mode. Fail: one visible visual has a filter that is not hidden. Pane-off: the same visual passes when the filter pane is turned off.",
-  "cases": {
-    "pass": {
-      "REPORT_VISUAL_FILTERS_VISIBLE_IN_FILTER_PANE": true
-    },
-    "fail": {
-      "REPORT_VISUAL_FILTERS_VISIBLE_IN_FILTER_PANE": false
-    },
-    "pane-off": {
-      "REPORT_VISUAL_FILTERS_VISIBLE_IN_FILTER_PANE": true
-    }
-  },
+  "description": "Fail: ThinReport, where four visible visuals have a visual filter not hidden in view mode. Pass: the same report with the filter pane turned off in report.json, as in fab-test's pane-off test. Both from ThinReport in fab-test commit f3733cc2ad5a1a0486d9c8554e9d600c7eef90b9 (MIT, see test/FAB-TEST-LICENSE).",
   "pass": [],
   "fail": [
-    "Chart"
+    "2524761709751832a270",
+    "42303637da18cab42c69",
+    "bce4d7a0c0826ba2b322",
+    "df89a190bca70b12b743"
   ]
 }
