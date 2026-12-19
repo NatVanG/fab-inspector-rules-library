@@ -1,0 +1,35 @@
+{
+  "name": "EmptyTitleChart",
+  "position": {
+    "x": 600,
+    "y": 0,
+    "z": 2,
+    "width": 280,
+    "height": 200
+  },
+  "visual": {
+    "visualType": "barChart",
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

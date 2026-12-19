@@ -1,0 +1,65 @@
+{
+  "$schema": "https://github.com/NatVanG/fab-inspector/blob/main/schema/fab-inspector-rules.schema.json",
+  "name": "Visual headers turned on for text boxes, shapes and buttons",
+  "description": "Returns the names of text boxes, shapes and buttons on each page whose visual header is turned on. The header's icons serve no purpose on these visuals. A visual with no header setting passes.",
+  "rules": [
+    {
+      "id": "REPORT_VISUAL_HEADERS_ON_TEXT_SHAPES_AND_BUTTONS",
+      "tags": [
+        "reporting",
+        "visuals",
+        "usability"
+      ],
+      "name": "Visual headers turned on for text boxes, shapes and buttons",
+      "description": "Returns the names of text boxes, shapes and buttons on each page whose visual header is turned on. The header's icons serve no purpose on these visuals. A visual with no header setting passes.",
+      "itemType": "Report",
+      "logType": "warning",
+      "part": "Pages",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                {
+                  "part": "Visuals"
+                },
+                {
+                  "and": [
+                    {
+                      "in": [
+                        {
+                          "var": "visual.visualType"
+                        },
+                        [
+                          "actionButton",
+                          "shape",
+                          "textbox"
+                        ]
+                      ]
+                    },
+                    {
+                      "!=": [
+                        {
+                          "var": [
+                            "visual.visualContainerObjects.visualHeader.0.properties.show.expr.Literal.Value",
+                            "false"
+                          ]
+                        },
+                        "false"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "var": "name"
+            }
+          ]
+        },
+        {},
+        []
+      ]
+    }
+  ]
+}

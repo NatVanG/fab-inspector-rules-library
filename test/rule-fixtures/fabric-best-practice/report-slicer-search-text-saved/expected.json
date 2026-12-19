@@ -1,0 +1,8 @@
+{
+  "ruleId": "REPORT_SLICER_SEARCH_TEXT_SAVED",
+  "description": "Pass: the slicer has no saved search text. Fail: one slicer was saved with search text.",
+  "pass": [],
+  "fail": [
+    "ProductSlicer"
+  ]
+}

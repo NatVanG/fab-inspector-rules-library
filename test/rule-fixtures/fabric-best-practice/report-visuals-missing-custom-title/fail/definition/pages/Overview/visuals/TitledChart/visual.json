@@ -1,0 +1,35 @@
+{
+  "name": "TitledChart",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "width": 280,
+    "height": 200
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sales by Region'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

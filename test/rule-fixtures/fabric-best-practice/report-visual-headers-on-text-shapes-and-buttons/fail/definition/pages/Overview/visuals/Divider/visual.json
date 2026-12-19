@@ -1,0 +1,28 @@
+{
+  "name": "Divider",
+  "position": {
+    "x": 300,
+    "y": 0,
+    "z": 1,
+    "width": 280,
+    "height": 200
+  },
+  "visual": {
+    "visualType": "shape",
+    "visualContainerObjects": {
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

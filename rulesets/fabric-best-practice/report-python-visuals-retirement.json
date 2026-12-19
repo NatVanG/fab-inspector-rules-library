@@ -1,0 +1,47 @@
+{
+  "$schema": "https://github.com/NatVanG/fab-inspector/blob/main/schema/fab-inspector-rules.schema.json",
+  "name": "Replace Python visuals before their May 2027 retirement",
+  "description": "Returns the names of Python visuals (visualType pythonVisual) on each page, hidden ones included because a bookmark can show them. Microsoft retires R and Python visuals in May 2027: they stop working in published reports in the Power BI service, including reports published before then, and nothing converts them. Replace each with a built-in visual, a custom visual that does not use R, or a Fabric notebook. Python and R scripts in Power Query are not affected. See https://learn.microsoft.com/power-bi/create-reports/script-visuals-overview#retirement-of-r-and-python-visuals",
+  "rules": [
+    {
+      "id": "REPORT_NO_PYTHON_VISUALS",
+      "tags": [
+        "reporting",
+        "visuals",
+        "deprecated",
+        "python"
+      ],
+      "name": "Replace Python visuals before their May 2027 retirement",
+      "description": "Returns the names of Python visuals (visualType pythonVisual) on each page, hidden ones included because a bookmark can show them. Microsoft retires R and Python visuals in May 2027: they stop working in published reports in the Power BI service, including reports published before then, and nothing converts them. Replace each with a built-in visual, a custom visual that does not use R, or a Fabric notebook. Python and R scripts in Power Query are not affected. See https://learn.microsoft.com/power-bi/create-reports/script-visuals-overview#retirement-of-r-and-python-visuals",
+      "itemType": "Report",
+      "logType": "error",
+      "part": "Pages",
+      "test": [
+        {
+          "map": [
+            {
+              "filter": [
+                {
+                  "part": "Visuals"
+                },
+                {
+                  "==": [
+                    {
+                      "var": "visual.visualType"
+                    },
+                    "pythonVisual"
+                  ]
+                }
+              ]
+            },
+            {
+              "var": "name"
+            }
+          ]
+        },
+        {},
+        []
+      ]
+    }
+  ]
+}
